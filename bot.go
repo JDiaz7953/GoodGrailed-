@@ -6,14 +6,15 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strconv"
 	"time"
 
 	"github.com/bwmarrin/discordgo"
 	"github.com/joho/godotenv"
 )
-
+// Activate discord bot to receive flagg
 func runBot(ctx context.Context, q *db.Queries, currentJob db.ScrapingQueueRow) error {
+	
+	//Loads env to read keys
 	err := godotenv.Load()
 	if err != nil {
 		log.Println("No .env file found, falling back to system environment")
@@ -36,19 +37,14 @@ func runBot(ctx context.Context, q *db.Queries, currentJob db.ScrapingQueueRow) 
 	if err != nil {
 		return err
 	}
+
+	//Transform the flagged Posting that sends 
 	amountFlagged := len(FlaggedPostings)
 	for i, fp := range FlaggedPostings {
-		messages := discordgo.MessageEmbed{
-			URL:         fp.PostingUrl,
-			Title:       fp.Title + " (" + fp.Category + ")",
-			Description: "$" + strconv.Itoa(fp.Price),
-			Image: &discordgo.MessageEmbedImage{
-				URL: fp.ImageUrl,
-			},
-		}
+		messages := makeMessage(fp)
 		dg.ChannelMessageSendEmbed(channelId, &messages)
 		fmt.Println(i, "/", amountFlagged)
-		time.Sleep(10 * time.Second)
+		time.Sleep(15 * time.Second)
 	}
 
 	return nil

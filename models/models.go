@@ -9,8 +9,8 @@ type Hits struct {
 	Title         string `json:"title"`
 	DesignerNames string `json:"designer_names"`
 	Department    string `json:"department"`
-	Catagory      string `json:"category"`
-	CatagoryPath  string `json:"category_path"`
+	Category      string `json:"category"`
+	CategoryPath  string `json:"category_path"`
 	Sold          bool   `json:"sold"`
 	Price         int    `json:"price"`
 	PriceDrop     []int  `json:"price_drop"`

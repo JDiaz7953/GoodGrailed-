@@ -15,46 +15,6 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-/*
-	------ What Should the program do? -------
-	- send flagged postings to a discord bot to notify users
-
-	------DONE-----
-	- Calculate the median price of a brands clothing/appearl (done)
-	- Use that median value calculated to flag clothing and appearl that falls below the median (done)
-	- automate key renewal
-	- Scrape grailed site by a specified brand and category that rotate on a queue (Important!! makes it a lot more effecient and reliable)
-	- recheck for price changes
-*/
-
-/*
-
-
------------ My Notes -----------
-	- How am i gonna check if an item has reduced in price that is already in my data
-   	- recheck listings after a certain amount of time?
-	- How am I going to allow it to scale to other brands -----> Using a queue system that utalizes arry
-	- Reducing search filters to fit me (Size, brand, category) produces a more effecient program may have to lean towards that
-
-	 Optimizations: seaching by a specifed brand lowers the ammount of hits in a query making the scrape work faster
- 	Stretch: Find a way to automate the key renewal
-*/
-
-/*
-
-TO DOs:
-
-	
-
-*/
-
-/*
-Current Task(s):
-	- Check for sold items
-	-  add size to the discord bot
-
-*/
-
 //go:embed sql/schema.sql
 var ddl string
 
@@ -77,7 +37,6 @@ func main() {
 
 	fmt.Println("Starting webcrawler")
 	for {
-
 		//sleep to avoid rate limiting
 		time.Sleep(60 * time.Second)
 

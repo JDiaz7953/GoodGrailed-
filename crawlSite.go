@@ -6,11 +6,9 @@ import (
 	"ClotheScrape/models"
 	"context"
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"log"
 	"os/exec"
-	"strconv"
 	"time"
 )
 
@@ -81,30 +79,10 @@ func saveHits(ctx context.Context, queries *db.Queries, conn *sql.DB, hits []mod
 	// Stores each individual posting into the Hit struct
 	for _, h := range hits {
 
-		//Turn price drop into json string to properly place it in the database
-		pd, err := json.Marshal(h.PriceDrop)
-		if err != nil {
-			log.Fatal(err)
-		}
-
-		posting := db.GrailedPostingsDb{
-			ID:            h.ID,
-			Title:         h.Title,
-			DesignerNames: h.DesignerNames,
-			Department:    h.Department,
-			Category:      h.Catagory,
-			CategoryPath:  h.CatagoryPath,
-			Sold:          strconv.FormatBool(h.Sold), //Sqlite doesnt take bool values so it must be converted to text in order to store it properly
-			Price:         h.Price,
-			PriceDrop:     sql.NullString{String: string(pd), Valid: len(h.PriceDrop) > 0},
-			ImageUrl:      h.CoverPhoto.ImageUrl,
-			PostingUrl:    "https://www.grailed.com/listings/" + strconv.Itoa(h.ID),
-			Flagged:       strconv.FormatBool(false),
-		}
+		posting := makePostings(h)
 
 		postings = append(postings, posting)
-
-	}
+	} 
 
 	//store results in the database gonna have to use withtx to process multiple transactions cleanly and effeciently
 	err := dbUtil.BulkInsertPostings(ctx, conn, queries, postings)
