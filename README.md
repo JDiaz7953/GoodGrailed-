@@ -37,6 +37,35 @@ find good quality clothes at a lower price
    DISCORD_TOKEN=your-bot-token-here
    DISCORD_CHANNEL_ID=channel-id-for-alerts
 ```
+4. Configure filter for clothes that interest you:
+
+This program uses a queue system through SQLite DB that will queue
+all categories for brands that you prefer to find. to create the queue
+I built a seed the populates the SQLite queue system with the brands I desired
+the seed only needs to be ran once after it is is configured to queue categories
+for the brand you chose 
+
+The code to make changes to the brands you may want to swap it out for
+is located in dbUtil/dbQueueSeed.go
+
+```go
+for i := 0; i < len(designerNames); i++ {
+		if designerNames[i] == "Gucci" ||
+			designerNames[i] == "Prada" ||
+			designerNames[i] == "Balenciaga" ||
+			designerNames[i] == "Carhartt" {
+			for j := 0; j < len(categories); j++ {
+				err := queries.InsertFilters(ctx, db.InsertFiltersParams{
+					DesignerNames: designerNames[i],
+					Category:      categories[j],
+				})
+				if err != nil {
+					log.Fatal("Error adding filters to the database", err)
+				}
+			}
+		}
+	}
+```
 
 ## Usage
 
