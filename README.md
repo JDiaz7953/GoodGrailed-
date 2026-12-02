@@ -28,11 +28,12 @@ https://discord.gg/5TKEppUcF
    sqlc generate
  ```
 3. Configure environment variables:
-   ```bash
+
+```bash
    # Discord
    DISCORD_TOKEN=your-bot-token-here
    DISCORD_CHANNEL_ID=channel-id-for-alerts
-   ```
+```
 
 ## Usage
 
