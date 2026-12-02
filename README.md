@@ -18,12 +18,10 @@ https://discord.gg/5TKEppUcF
    go mod tidy
 
    # Python dependencies (inside a venv)
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
+   pip install playwright seleniumbase
    playwright install
 
-   # Only if you change SQL queries
+   # Only if you change SQL queries (This program is using SQLite as a driver)
    go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
    sqlc generate
  ```
