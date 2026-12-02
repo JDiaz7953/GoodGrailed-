@@ -14,24 +14,29 @@ https://discord.gg/5TKEppUcF
    ```
 
 2. Install dependencies:
-   ```bash
-   # Go dependencies
-go mod tidy
+  ```bash
+ # Go dependencies
+  go mod tidy
+   ```
+  ```bash
+ # Python dependencies (inside a venv)
+ python -m venv .venv
+ .venv\Scripts\Activate.ps1
+ pip install -r requirements.txt
+ playwright install
+   ```
 
-# Python dependencies (inside a venv)
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-playwright install
-
-# Only if you change SQL queries
-go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
-sqlc generate
+ ```bash
+  # Only if you change SQL queries
+  go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+  sqlc generate
    ```
 
 3. Configure environment variables:
    ```bash
-   cp .env.example .env
+   # Discord
+   DISCORD_TOKEN=your-bot-token-here
+   DISCORD_CHANNEL_ID=channel-id-for-alerts
    ```
 
 ## Usage
@@ -39,14 +44,12 @@ sqlc generate
 Run the main application:
 
 ```bash
-# Example execution command
+go run .
 ```
 
 ### Example Output / Code Snippet
 
-```python
-# Keep usage examples concise and focused on the primary use case
-```
+
 
 ## Contributing
 
