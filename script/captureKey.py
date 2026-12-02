@@ -3,10 +3,10 @@ from seleniumbase import cdp_driver
 import os
 import sys
 import asyncio
-# This function works as a script so that the key can be rotated out when needed
 
+# This function works as a script so that the key can be rotated out when needed
 KEY_FILE = r"C:\Users\jaide\Documents\Workspace\Projects\GoFindThatBrand\key.txt"
-#KEY_FILE = "/Users/jaidendiaz/Documents/WorkSpace/GoFindThatBrand/key.txt"
+
 async def main():
 
     driver = await cdp_driver.start_async(locale="en")
