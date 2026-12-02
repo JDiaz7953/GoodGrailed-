@@ -15,22 +15,23 @@ https://discord.gg/5TKEppUcF
 
 2. Install dependencies:
   ```bash
- # Go dependencies
+  # Go dependencies
   go mod tidy
    ```
+
   ```bash
  # Python dependencies (inside a venv)
  python -m venv .venv
  .venv\Scripts\Activate.ps1
  pip install -r requirements.txt
  playwright install
-   ```
+  ```
 
  ```bash
   # Only if you change SQL queries
   go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
   sqlc generate
-   ```
+ ```
 
 3. Configure environment variables:
    ```bash
