@@ -42,7 +42,7 @@ go run .
 ```
 
 ### Example Output / Code Snippet
-
+![discord_snippet](discord_example.png)
 
 
 ## Contributing
