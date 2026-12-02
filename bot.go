@@ -11,7 +11,7 @@ import (
 	"github.com/bwmarrin/discordgo"
 	"github.com/joho/godotenv"
 )
-// Activate discord bot to receive flagg
+// Activate discord bot to receive flagged postings that fall below the median 
 func runBot(ctx context.Context, q *db.Queries, currentJob db.ScrapingQueueRow) error {
 	
 	//Loads env to read keys

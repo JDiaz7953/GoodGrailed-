@@ -12,6 +12,7 @@ import (
 	"ClotheScrape/models"
 )
 
+// Seed to set up the Queue system on selected brands 
 func SeedQueue(ctx context.Context, queries *db.Queries) {
 	body := strings.NewReader(`{"requests":[{"indexName":"Listing_by_listing_quality_production","params":"` +
 		`facets=%5B%22designers.name%22%2C%22category_path%22%5D` +
