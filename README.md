@@ -8,10 +8,10 @@ https://discord.gg/5TKEppUcF
 ## Installation
 
 1. Clone the repository:
-   ```bash
+```bash
    git clone https://github.com/JDiaz7953/GoFindThatBrand.git
    cd GoFindThatBrand
-   ```
+```
 2. Install dependencies:
  ```bash
    # Go dependencies
