@@ -12,26 +12,22 @@ https://discord.gg/5TKEppUcF
    git clone https://github.com/JDiaz7953/GoFindThatBrand.git
    cd GoFindThatBrand
    ```
+   
+ 2. Install dependencies:
+   ```bash
+   # Go dependencies
+   go mod tidy
 
-2. Install dependencies:
-  ```bash
-  # Go dependencies
-  go mod tidy
+   # Python dependencies (inside a venv)
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   playwright install
+
+   # Only if you change SQL queries
+   go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+   sqlc generate
    ```
-
-  ```bash
- # Python dependencies (inside a venv)
- python -m venv .venv
- .venv\Scripts\Activate.ps1
- pip install -r requirements.txt
- playwright install
-  ```
-
- ```bash
-  # Only if you change SQL queries
-  go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
-  sqlc generate
- ```
 
 3. Configure environment variables:
    ```bash
