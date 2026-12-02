@@ -12,8 +12,8 @@ https://discord.gg/5TKEppUcF
    git clone https://github.com/JDiaz7953/GoFindThatBrand.git
    cd GoFindThatBrand
    ```
- 2. Install dependencies:
-   ```bash
+2. Install dependencies:
+ ```bash
    # Go dependencies
    go mod tidy
 
@@ -26,7 +26,7 @@ https://discord.gg/5TKEppUcF
    # Only if you change SQL queries
    go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
    sqlc generate
-   ```
+ ```
 3. Configure environment variables:
    ```bash
    # Discord
