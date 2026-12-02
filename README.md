@@ -1,9 +1,14 @@
 # Project Name
 
 GoodGrailed is a webscraper that is able to scrape the clothing platform Grailed.com
-calculate the median of the type of clothing you are looking for and send alert
+it calculates the median of the type of clothing you are looking for and send alert
 users through a discord bot:
 https://discord.gg/5TKEppUcF
+
+I was excited about making this because as a a person inn there 20s in there career
+the last thing I wanna pay for is full price for clothes. So I created this AI generated free
+(not to mean AI was not of use at all) as a way to check my understanding of Go and create a way to
+find good quality clothes at a lower price
 
 ## Installation
 
